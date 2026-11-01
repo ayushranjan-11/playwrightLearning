@@ -1,6 +1,6 @@
 // @ts-check
 import { defineConfig, devices } from "@playwright/test";
-import 'dotenv/config';
+import 'dotenv/config'; //This import is helping in reading the .env file on other test files directly
 
 /**
  * Read environment variables from file.
@@ -32,7 +32,7 @@ export default defineConfig({
   },
   use: {
     /* Base URL to use in actions like `await page.goto('/')`. */
-    // baseURL: 'http://localhost:3000',
+    baseURL: process.env.LOGIN_URL, //This is unable to be accessed so check how to access this in test cases
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     browserName: 'chromium',
