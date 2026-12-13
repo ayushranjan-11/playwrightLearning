@@ -1,6 +1,6 @@
 // @ts-check
 import { defineConfig, devices } from "@playwright/test";
-import 'dotenv/config'; //This import is helping in reading the .env file on other test files directly
+import "dotenv/config"; //This import is helping in reading the .env file on other test files directly
 
 /**
  * Read environment variables from file.
@@ -28,16 +28,20 @@ export default defineConfig({
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   timeout: 60 * 1000,
   expect: {
-    timeout: 5000
+    timeout: 5000,
   },
   use: {
+    launchOptions: {
+      // 1
+      args: ["--start-maximized"], //doesn't work if we are using browser other than chromium
+    },
     /* Base URL to use in actions like `await page.goto('/')`. */
     baseURL: process.env.LOGIN_URL, //This is unable to be accessed so check how to access this in test cases
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    browserName: 'chromium',
+    browserName: "chromium",
     headless: false,
-    viewport: null
+    viewport: null,
   },
 
   /* Configure projects for major browsers */
